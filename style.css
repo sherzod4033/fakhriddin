@@ -1,0 +1,360 @@
+/* Premium Glassmorphism Design - Custom CSS for Streamlit */
+
+/* Import fonts */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+/* Global styles */
+:root {
+    --primary-color: #6366f1; /* Indigo 500 */
+    --primary-hover: #4f46e5; /* Indigo 600 */
+    --background: #f8fafc; /* Slate 50 */
+    --foreground: #0f172a; /* Slate 900 */
+    --muted-foreground: #64748b; /* Slate 500 */
+    --border: rgba(226, 232, 240, 0.8); /* Slate 200 with opacity */
+    --surface: rgba(255, 255, 255, 0.75);
+    --surface-solid: #ffffff;
+    --success: #10b981; /* Emerald 500 */
+    --warning: #f59e0b;
+    --danger: #ef4444;
+    --font-heading: 'Outfit', sans-serif;
+    --font-body: 'Plus Jakarta Sans', sans-serif;
+    
+    --radius-lg: 16px;
+    --radius-md: 12px;
+    --radius-button: 10px;
+    
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.025);
+    --shadow-glow: 0 0 15px rgba(99, 102, 241, 0.3);
+}
+
+/* Main app background with subtle gradient */
+.stApp {
+    background: linear-gradient(135deg, #f8fafc 0%, #e0e7ff 100%);
+    background-attachment: fixed;
+    font-family: var(--font-body);
+}
+
+/* Sidebar styling with glassmorphism */
+section[data-testid="stSidebar"] {
+    background-color: rgba(255, 255, 255, 0.6) !important;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-right: 1px solid rgba(255, 255, 255, 0.5);
+    padding: 30px 24px;
+    box-shadow: var(--shadow-lg);
+}
+
+section[data-testid="stSidebar"] > div {
+    background-color: transparent !important;
+}
+
+/* Sidebar header */
+section[data-testid="stSidebar"] h1, section[data-testid="stSidebar"] h2, section[data-testid="stSidebar"] h3 {
+    font-family: var(--font-heading);
+    color: var(--foreground);
+    font-weight: 700;
+}
+
+/* Main content area */
+.main .block-container {
+    padding: 3rem 4rem;
+    max-width: 1400px;
+}
+
+/* Headers */
+h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    color: var(--foreground);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+
+h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    background: linear-gradient(90deg, #1e293b, #4f46e5);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+h2 {
+    font-size: 1.5rem;
+    margin-bottom: 1.25rem;
+    margin-top: 1rem;
+}
+
+/* Body text */
+p, div, span, label, li {
+    font-family: var(--font-body);
+    color: var(--foreground);
+}
+
+/* Metric cards - Glassmorphism style */
+div[data-testid="stMetric"] {
+    background: var(--surface);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    box-shadow: var(--shadow-md);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+div[data-testid="stMetric"]:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg), var(--shadow-glow);
+    border-color: rgba(99, 102, 241, 0.3);
+}
+
+div[data-testid="stMetric"] label {
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    color: var(--muted-foreground);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+div[data-testid="stMetric"] [data-testid="stMetricValue"] {
+    font-family: var(--font-heading);
+    font-size: 2.25rem;
+    font-weight: 700;
+    color: var(--foreground);
+    margin-top: 0.25rem;
+}
+
+div[data-testid="stMetric"] [data-testid="stMetricDelta"] {
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+/* Standard Buttons */
+.stButton > button {
+    font-family: var(--font-heading);
+    font-size: 0.95rem;
+    font-weight: 600;
+    border-radius: var(--radius-button);
+    padding: 0.5rem 1.2rem;
+    border: 1px solid var(--border);
+    background-color: var(--surface-solid);
+    color: var(--foreground);
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: var(--shadow-sm);
+}
+
+.stButton > button:hover {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-1px);
+}
+
+/* Primary Button */
+.stButton > button[kind="primary"] {
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-hover));
+    color: white;
+    border: none;
+    box-shadow: 0 4px 6px -1px rgba(99, 102, 241, 0.4);
+}
+
+.stButton > button[kind="primary"]:hover {
+    background: linear-gradient(135deg, var(--primary-hover), #4338ca);
+    color: white;
+    box-shadow: 0 6px 12px -2px rgba(99, 102, 241, 0.5);
+    transform: translateY(-2px);
+}
+
+.stButton > button[kind="primary"]:active {
+    transform: translateY(0);
+}
+
+/* Dataframes and tables */
+div[data-testid="stDataFrame"] {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    background: var(--surface-solid);
+}
+
+div[data-testid="stDataFrame"] table {
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+}
+
+div[data-testid="stDataFrame"] thead {
+    background-color: #f1f5f9;
+}
+
+div[data-testid="stDataFrame"] thead th {
+    font-family: var(--font-heading);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--muted-foreground);
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--border);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+div[data-testid="stDataFrame"] tbody td {
+    padding: 0.875rem 1.25rem;
+    border-bottom: 1px solid #f1f5f9;
+    color: var(--foreground);
+}
+
+/* File uploader container */
+div[data-testid="stFileUploader"] {
+    background: var(--surface);
+    border: 2px dashed rgba(99, 102, 241, 0.3);
+    border-radius: var(--radius-md);
+    padding: 1.5rem;
+    transition: all 0.3s ease;
+}
+
+div[data-testid="stFileUploader"]:hover {
+    border-color: var(--primary-color);
+    background: rgba(255, 255, 255, 0.9);
+}
+
+/* Select boxes and inputs */
+div[data-testid="stSelectbox"] > div[data-baseweb="select"] > div {
+    border-radius: var(--radius-button);
+    border-color: var(--border);
+    background-color: var(--surface-solid);
+    transition: all 0.2s ease;
+}
+
+div[data-testid="stSelectbox"] > div[data-baseweb="select"] > div:hover {
+    border-color: var(--primary-color);
+}
+
+/* Tabs styling */
+div[data-testid="stTabs"] {
+    background: transparent;
+}
+
+button[data-baseweb="tab"] {
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: var(--radius-md) var(--radius-md) 0 0;
+    color: var(--muted-foreground);
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+    background-color: transparent;
+    transition: all 0.2s;
+    border: none !important;
+    border-bottom: 3px solid transparent !important;
+}
+
+button[data-baseweb="tab"]:hover {
+    color: var(--primary-color);
+    background-color: rgba(99, 102, 241, 0.05);
+}
+
+button[data-baseweb="tab"][aria-selected="true"] {
+    color: var(--primary-color) !important;
+    background-color: transparent !important;
+    border-bottom: 3px solid var(--primary-color) !important;
+}
+
+/* Tab panels glassmorphism container */
+div[data-testid="stTabs"] > div:nth-child(2) > div {
+    background: var(--surface);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.7);
+    border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+    border-top: none;
+    padding: 2rem;
+    box-shadow: var(--shadow-md);
+    margin-top: -10px;
+}
+
+/* Info/Warning/Success blocks */
+div[data-testid="stAlert"] {
+    border-radius: var(--radius-md);
+    border: none;
+    box-shadow: var(--shadow-sm);
+    font-family: var(--font-body);
+}
+
+/* Error/Stop styling overrides for alert */
+div[data-testid="stAlert"][data-baseweb="notification"][kind="error"] {
+    background-color: rgba(254, 226, 226, 0.5);
+    color: var(--danger);
+    border-left: 4px solid var(--danger);
+}
+
+div[data-testid="stAlert"][data-baseweb="notification"][kind="info"] {
+    background-color: rgba(224, 231, 255, 0.5);
+    color: #4338ca;
+    border-left: 4px solid var(--primary-color);
+}
+
+div[data-testid="stAlert"][data-baseweb="notification"][kind="success"] {
+    background-color: rgba(209, 250, 229, 0.5);
+    color: #047857;
+    border-left: 4px solid var(--success);
+}
+
+/* Text input & Text area */
+input[type="text"], input[type="number"], textarea {
+    font-family: var(--font-body);
+    border-radius: var(--radius-button) !important;
+    border: 1px solid var(--border) !important;
+    background-color: var(--surface-solid) !important;
+    padding: 0.5rem 1rem !important;
+    transition: all 0.2s ease !important;
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.02) !important;
+}
+
+input[type="text"]:focus, input[type="number"]:focus, textarea:focus {
+    border-color: var(--primary-color) !important;
+    box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2) !important;
+}
+
+/* Expander styling */
+.streamlit-expanderHeader {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    border-radius: var(--radius-md);
+    background-color: var(--surface-solid);
+}
+
+.streamlit-expanderContent {
+    background-color: transparent;
+    border: 1px solid var(--border);
+    border-top: none;
+    border-radius: 0 0 var(--radius-md) var(--radius-md);
+}
+
+/* Remove default padding for cleaners layout */
+.css-1544g2n {
+    padding: 1.5rem 1rem 1.5rem;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.5);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(100, 116, 139, 0.8);
+}
